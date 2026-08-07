@@ -19,4 +19,11 @@ router.post('/', (req, res) => {
   res.status(201).json(task);
 });
 
+router.delete('/:id', (req, res) => {
+  const id = Number(req.params.id);
+  const deleted = db.deleteTask(id);
+  if (!deleted) return res.status(404).json({ error: 'Task not found' });
+  res.status(204).send();
+});
+
 module.exports = router;

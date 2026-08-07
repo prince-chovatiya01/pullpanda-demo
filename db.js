@@ -20,4 +20,11 @@ function addTask(task) {
   return newTask;
 }
 
-module.exports = { getAllTasks, getTaskById, addTask };
+function deleteTask(id) {
+  const index = tasks.findIndex((t) => t.id === id);
+  if (index === -1) return false;
+  tasks.splice(index, 1);
+  return true;
+}
+
+module.exports = { getAllTasks, getTaskById, addTask, deleteTask };

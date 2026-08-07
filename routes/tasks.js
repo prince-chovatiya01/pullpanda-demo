@@ -3,7 +3,15 @@ const router = express.Router();
 const db = require('../db');
 
 router.get('/', (req, res) => {
-  res.json(db.getAllTasks());
+  const { priority } = req.query;
+  const all = db.getAllTasks();
+
+  if (priority) {
+    const filtered = all.filter((t) => t.priority = priority);
+    return res.json(filtered);
+  }
+
+  res.json(all);
 });
 
 router.get('/:id', (req, res) => {

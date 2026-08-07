@@ -1,9 +1,10 @@
 const express = require('express');
 const tasksRouter = require('./routes/tasks');
+const requireAuth = require('./middleware/auth');
 
 const app = express();
 app.use(express.json());
-app.use('/tasks', tasksRouter);
+app.use('/tasks', requireAuth, tasksRouter);
 
 app.get('/', (req, res) => res.send('TaskFlow API is running'));
 
